@@ -3,9 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Receptsidan</title>
-
-        <script defer src="js/script.js"></script>
+        <title>Jenny frontend developer</title>
         <link rel="stylesheet" href="css/style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,113 +13,62 @@
         <a href="#main-content" class="skip-link">Skip to main content</a>
             
         <header class="site-header">
-            <div class="popup">
-                <a class="logo" href="index.html" aria-describedby="myPopup">
-                    <img src="Assets/CoffeMug.png" alt="">
-                    <span>Jennys recept</span>
-                </a>
-                <span class="popuptext" id="myPopup" role="tooltip">Jennys recept start</span>
-            </div>
-            <details>
-                <summary>Se menyer</summary>
-                <nav aria-label="Huvudmeny">
-                    <div class="popup">
-                        <a class="button" href="#recipe" aria-describedby="recipesPopup">Recept
-                            <span class="popuptext" id="recipesPopup" role="tooltip">Se alla recept</span>
-                        </a>
-                    </div>
-                    <div class="popup">
-                        <a class="button" href="Pages/About.html" aria-describedby="aboutPopup">Om sajten
-                            <span class="popuptext" id="aboutPopup" role="tooltip">Mer information om sajten</span>
-                        </a>
-                    </div>
-                    <div class="popup">
-                        <a class="button" href="Pages/ShareRecipe.html" aria-describedby="sharePopup">Dela recept
-                            <span class="popuptext" id="sharePopup" role="tooltip">Dela ditt eget recept</span>
-                        </a>
-                    </div>
-                </nav>
-            </details>
+            <a class="logo" href="index.html">
+                <span>Jennys Eriksson</span>
+            </a>
+            <nav>
+                <ul>
+                    <li>
+                        <a class="button" href="Pages/About.html">Projects</a>
+                    </li>
+                    <li>
+                        <a class="button" href="Pages/About.html">About</a>
+                    </li>
+                </ul>
+            </nav>
         </header>
 
         <main id="main-content" tabindex="-1">
-            <section class="landing-hero">
-                <img src="Assets/FoodImage.jpg" alt="Food">
-                <div class="hero-overlay">
-                    <h1>Jennys olika recept!</h1>
-                    <p>Enkla vardagsrecept som alla kan laga.</p>
-                </div>
-            </section>
+            <h1>Frontend developer</h1>
 
-            <section id="recipe" class="recipes">
-                <h2>Recept</h2>
-                <div class="filters" role="group" aria-label="Filter recipes">
-                    <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="breakfast" aria-pressed="false">Frukost</button>
-                    <button type="button" data-filter="dinner" aria-pressed="false">Middag</button>
-                    <button type="button" data-filter="dessert" aria-pressed="false">Efterrätt</button>
-                    <button type="button" data-filter="fika" aria-pressed="false">Fika</button>
-                </div>
+            <section class="projects">
+                <h2>Projects</h2>
 
-                <div class="recipe-grid">
-                    <article class="card" data-category="breakfast">
-                        <a href="Pages/PancakeRecipe.html">
-                            <img src="Assets/Pannkakor5.jpg" alt="Pannkakor">
-                            <h3>Pannkakor</h3>
-                            <p>30 min</p>
+                <div class="projects-grid">
+                    <article class="card">
+                        <a href="https://recept-sidan.netlify.app/">
+                            <img src="Assets/recept-sidan.png" alt="Recipe site">
+                            <h3>Recipe site</h3>
+                            <p>A recipe site where you can find some recipes and even create your own!</p>
                         </a>
                     </article>
 
-                    <article class="card" data-category="dinner">
-                        <a href="Pages/PastaWithSauceRecipe.html">
-                            <img src="Assets/PastaMedTomatSås.jpg" alt="Pasta med tomatsås">
-                            <h3>Pasta med tomatsås</h3>
-                            <p>30 min</p>
+                    <article class="card">
+                        <a href="https://task-tracker-app-42nj.netlify.app/">
+                            <img src="Assets/task-tracker.png" alt="Task tracker site">
+                            <h3>Task tracker</h3>
+                            <p>A place to track several tasklists, update their status and more!</p>
                         </a>
                     </article>
 
-                    <article class="card" data-category="fika">
-                        <a href="Pages/ChocolateCake.html"><!-- Add link when can!  -->
-                            <img src="Assets/Kladdkaka.jpg" alt="Kladdkaka">
-                            <h3>Kladdkaka</h3>
-                            <p>35 min</p>
+                    <article class="card">
+                        <a href="https://www.erikssonjenny97.com/">
+                            <img src="Assets/gameprogrammer.png" alt="Game programmer site">
+                            <h3>Game programmer portfolio</h3>
+                            <p>My previous experience and projects within game programming</p>
                         </a>
                     </article>
-
-                    <article class="card" data-category="dessert">
-                        <a href="Pages/StrawberryCake.html"><!-- Add link when can!  -->
-                            <img src="Assets/Jordgubbstårta1.jpg" alt="Jordgubbstårta">
-                            <h3>Tårta</h3>
-                            <p>60 min</p>
-                        </a>
-                    </article>
-                </div>
-
-                <div class="show-more-wrap">
-                    <button type="button" id="show-more" hidden>Visa mer...</button>
                 </div>
             </section>
         </main>
 
         <footer class="site-footer">
             <div>
-                <a href="index.html" class="logo">
-                    <img src="Assets/CoffeMug.png" alt="CoffeMug">
-                    <span>Jennys recept</span>
-                </a>
-                <p>Enkla vardagsrecept som alla kan laga.</p>
+                <a href="eriksson.jenny97@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jenny-eriksson-0ab452223/">LinkedIn</a>
+                <a href="https://docs.google.com/document/d/1XBZdWdIhFIk1n_HYtVHaBCnojj2C7pfeWivYAUlppn0/edit?usp=sharing">CV/Resumé</a>
             </div>
-            <div>
-                <a href="Pages/About.html">Om sajten</a>
-                <h2 class="footer-header">Fler recept</h2>
-                <ul>
-                    <li><a class="footer-link" data-filter="breakfast">Frukost</a></li>
-                    <li><a class="footer-link" data-filter="dinner">Middag</a></li>
-                    <li><a class="footer-link" data-filter="dessert">Efterrätt</a></li>
-                    <li><a class="footer-link" data-filter="fika">Fika</a></li>
-                </ul>
-            </div>
-            <p class="credits">© 2026 Jenny</p>
+            <p class="credits">© 2026 Jennys site</p>
         </footer>
     </body>
 </html>

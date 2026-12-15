@@ -12,7 +12,7 @@ h1, h2, h3, p, ul, ol, figure {
 
 img {
     display: block;
-    max-inline-size: 100%;
+    max-inline-size: 20rem;
 }
 
 button,
@@ -24,30 +24,19 @@ textarea {
 
 /* ---------- Variables ---------- */
 :root {
-    --color-primary: rgb(135, 66, 135);
-    --color-border: #884288;
-    --color-background: #CC9ACA;
-    --color-button-background: #F1B6EF;
+    --color-primary: rgb(70, 0, 91);
+    --color-body-background1: #66069d;
+    --color-body-background2: #1d032c;
+    --color-card-background: rgb(68, 1, 104);
+    --color-border: #c086da;
+    --color-button-background: rgb(74, 0, 112);
     --color-button-background-pressed: white;
-    --color-notes-background: var(--color-button-background);
-    --color-body-background: #f8d4fd;
-    --color-hero-overlay-background: rgba(20, 0, 26, 0.55);
-    --color-editing--button-background: white;
-    --color-hero-overlay-text: white;
-    --color-popup-text: white;
-    --color-error: darkred;
-    --color-valid: rgb(51, 100, 51);
-    --color-checkbox: pink;
-    --color-note-background: rgb(205, 201, 206);
-    --color-popup-text-background: rgba(87, 84, 88, 0.9);
-    --color-text: rgb(20, 0, 26);
+    --color-text: rgb(245, 212, 255);
     --color-li-done: black;
 
     --font-family: "Roboto", sans-serif;
-    --font-family-popup: 'Times New Roman', Times, serif;
     --font-size: 1rem;
 
-    --border-edit: 2px dashed var(--color-primary);
     --border-thin: 1px solid var(--color-border);
     --border-normal: 2px solid var(--color-border);
     --border-thick: 5px solid var(--color-border);
@@ -57,23 +46,33 @@ textarea {
 
 /* ---------- Base ---------- */
 html {
-    background-color: var(--color-background);
+    background-image: linear-gradient(
+        to bottom right,
+        var(--color-body-background2),
+        var(--color-body-background1)
+    );
+    background-attachment: fixed;
+    block-size: 100%;
 }
 
 body {
-    max-inline-size: 60rem;
     inline-size: 100%;
-    margin: auto;
+    block-size: 100dvh;
     margin-block-end: 1rem;
     padding: 0;
 
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
     font-size: var(--font-size);
     font-family: var(--font-family);
+    
     color: var(--color-text);
+}
 
-    background-color: var(--color-body-background);
-    border: var(--border-thick);
-    border-radius: 14px;
+main {
+    min-block-size: 0;
+    overflow-y: auto;
 }
 
 header {
@@ -86,7 +85,7 @@ header {
     inset-inline-start: 0;
 
     background-color: var(--color-primary);
-    color: var(--color-hero-overlay-text);
+    color: var(--color-text);
     padding: 0.5rem;
     z-index: 100;
 
@@ -98,12 +97,15 @@ header {
 h1,
 h2 {
     margin-block: 1rem;
-    color: var(--color-primary);
+    color: var(--color-text);
     text-align: center;
 }
 
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
+h1 { font-size: 4rem; }
+h2 { 
+    font-size: 2rem; 
+    margin-block-end: 0; 
+}
 
 p {
     margin-block-start: 0;
@@ -112,39 +114,18 @@ p {
     text-wrap: pretty;
 }
 
+a {
+    color: var(--color-text);
+}
+
 /* ---------- Lists and checkboxes ---------- */
-ul,
-ol {
-    padding-inline-start: 1.5rem;
-}
-
-ol {
-    list-style: none;
-    padding-inline-start: 0;
-    counter-reset: step;
-}
-
-ol > li {
-    counter-increment: step;
-    display: grid;
-    grid-template-columns: 2rem 1fr;   /* nummer | innehåll */
-    align-items: baseline;
-}
-
-ol > li::before {
-    content: counter(step) ".";
-    text-align: end;
-    padding-inline-end: 0.4rem;
-}
-
-ol > li > label,
-ol > li > .timer {
-    grid-column: 2;
-}
-
 ul {
+    padding-inline-start: 1.5rem;
     list-style: none;
     padding-inline-start: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
 }
 
 li {
@@ -152,35 +133,8 @@ li {
     line-height: 2;
 }
 
-label {
-    display: flex;
-    align-items: first baseline; 
-    gap: 0.4rem;
-    cursor: pointer;
-}
-
-input[type="checkbox"] {
-    inline-size: 1rem;
-    block-size: 1rem;
-    accent-color: var(--color-checkbox);
-    cursor: pointer;
-}
-
-input[type="checkbox"]:checked + span {
-    text-decoration: line-through;
-    opacity: 0.5;
-}
-
 li.done {
     color: var(--color-li-done);
-}
-
-/* ---------- Navigation ---------- */
-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.5rem;
 }
 
 /* ---------- Buttons ---------- */
@@ -189,12 +143,14 @@ button,
     display: inline-block;
     color: var(--color-text);
     background-color: var(--color-button-background);
+    /* background-color: #66069d; */
     
     border: var(--border-normal);
     border-radius: 0.5rem;
     
-    padding-block: 0.4rem;
+    padding-block: 0.2rem;
     padding-inline: 1rem;
+    margin-inline: 0.5rem;
     font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
 
     text-decoration: none;
@@ -203,7 +159,7 @@ button,
 
     &:hover {
         background-color: var(--color-primary);
-        color: var(--color-hero-overlay-text);
+        color: var(--color-text);
     }
     &:focus-visible {
         outline: 5px solid var(--color-text);
@@ -211,259 +167,17 @@ button,
     }
 }
 
-/* ---------- User buttons -------------*/
-.owner-actions {
-    display: flex;
-    justify-content: center;
-    margin: 1rem;
-    gap: 0.5rem;
-}
-
-/* ---------- Edit page --------------*/
-
-.edit-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 1rem;
-    padding: 1rem;
-    border: var(--border-edit);
-    border-radius: 0.5rem;
-
-    p {
-        flex-basis: 100%;
-        text-align: center;
-    }
-}
-
-.editing {
-    [contenteditable="true"] {
-        outline: var(--border-edit);
-        outline-offset: 1px;
-        cursor: text;
-    }
-    #title::after {
-        content: " ✎";
-    }
-    input[type="checkbox"] {
-        display: none;
-    }
-}
-
-.edit-details {
-    margin: 1rem;
-    padding: 1rem;
-    border: var(--border-edit);
-    border-radius: 0.5rem;
-
-    h2 {
-        margin-block-start: 0;
-    }
-    select {
-        inline-size: 100%;
-        padding: 0.5rem;
-        border: var(--border-normal);
-        border-radius: 0.5rem;
-        background-color: var(--color-editing--button-background);
-    }
-    input[type="number"] { 
-        inline-size: 100%;
-        padding: 0.5rem;
-        border: var(--border-edit);
-        border-radius: 0.5rem;
-    }
-    label {
-        display: block;
-        font-weight: bold;
-        margin-block-start: 0.5rem;
-    }
-    label:has(input[type="checkbox"]) {
-        display: flex;
-    }
-}
-
-.editing .edit-details input[type="checkbox"] {
-    display: inline-block;
-}
-
-.edit-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;                 
-    margin: 1rem;
-    #save-edit,
-    #cancel-edit {
-        inline-size: 7rem;
-        block-size: 3rem;
-        font-weight: bold;
-    }
-}
-
-figure button {
-    margin-block-start: 0.25rem;
-    margin-block-end: 0;
-    margin-inline-start: 0.25rem;
-    margin-inline-end: 0;
-}
-
-.editing #ingredients span,
-.editing #steps span {
-    display: inline-block;
-}
-
-.fact-input {
-    inline-size: 4rem;
-    block-size: 2rem;
-    padding: 0.25rem;
-    border:var(--border-edit);
-    border-radius: 0.5rem;
-    text-align:center;
-}
-
-.facts select {
-    padding: 0.25rem;
-    border:var(--border-edit);
-    border-radius: 0.5rem;
-    background-color: var(--color-editing--button-background);
-}
-
-.editing #notes-text {
-    border: var(--border-edit);
-}
-
-/*Hides all editing and hidden elements*/
-[hidden] {
-    display: none;
-}
-
 /* ---------- Layout sections (mobile first: one column) ---------- */
-.hero,
-.recipe {
+.projects {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
     padding: 1rem;
 }
 
-.serving {
-    padding-block-start: 0;
-    padding-block-end: 1rem;
-    padding-inline: 1rem;
-}
-
-#serving-fields input {
-    display: block;
-    margin-block-start: 0.5rem;
-}
-
-/* ---------- Hero ---------- */
-.hero-image {
-    inline-size: 100%;
-    block-size: 100%;
-    min-block-size: 16rem;
-    object-fit: cover;
-}
-
-.hero-text {
-    align-self: center;
-
-    li {
-        background-color: var(--color-button-background);
-    }
-}
-
-.ingredients h2,
-.instructions h2 {
-    text-align: start;
-    margin-block-start: 0;
-}
-.hero-text h1 {
-    text-align: center;   
-    margin-block-start: 0;
-}
-
-.note {
-    background-color: var(--color-note-background);
-    padding-block: 1rem;
-    padding-inline: 1.5rem;
-}
-
-.facts {
-    display: flex;
-    border: var(--border-thin);
- 
-    li {
-        flex: 1;
-        margin: 0;
-        padding: 0.5rem;
-        text-align: center;
-    }
-    li + li {
-        border-inline-start: var(--border-thin);
-    }
-}
-
-/* -------- Popup container --------- */
-.popup {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-
-    .popuptext {
-        position: absolute;
-        inset-inline-start: 50%;
-        inset-block-start: translateY(40%);
-        transform: translateY(40%);
-        margin-inline-start: 0.5rem;
-        padding: 0.2rem;
-        inline-size: max-content; 
-        z-index: 10;
-
-        background-color: var(--color-popup-text-background);
-        color: var(--color-popup-text);
-
-        text-align: center;
-        font-weight: lighter;
-
-        border: var(--border-normal);
-        font-family: var(--font-family-popup);    
-
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s;
-    }
-}
-
-.popup:hover .popuptext,
-.popup:focus-within .popuptext {
-    opacity: 1;
-    transition: opacity 0.3s 0.6s;
-}
-
-/* ---------- Serving images ---------- */
-.serving-image {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-}
-
-figure img {
-    inline-size: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-}
-
-figcaption {
-    padding: 0.5rem;
-    border: var(--border-thin);
-    border-block-start: 0;
-    background-color: var(--color-button-background);
-}
-
 /* ---------- Footer ---------- */
 footer {
-    padding: 1rem;
+    padding: 0.5rem;
     border-block-start: var(--border-thin);
     text-align: center;
 }
@@ -474,161 +188,42 @@ footer {
     gap: 1rem;
     border-block-start: var(--border-thin); 
 
-    h2 {
-        text-align: start;
-        font-size: 1rem;
-        margin-block-start: 1rem;
-        margin-block-end: 0.5rem;
-        margin-inline-start: 0;
+    div {
+        display: grid;
+        gap: 0.4rem;
+        a {
+            font-size: smaller;
+        }
     }
-    ul {
-        padding: 0;
-    }
-}
 
-a.footer-link {
-    text-decoration: underline;
-    cursor:pointer;
+    p {
+        margin-block-end: 0;
+    }
 }
 
 .site-header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    display: grid;
     padding: 1rem;
 
-    details {
-        position: relative;          /* the dropdown is placed relative to this */
-        align-self: center;
-        summary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding-block: 0.4rem;
-            padding-inline: 1rem;
-            color: var(--color-text);
-            background-color: var(--color-button-background);
-            border: var(--border-normal);
-            border-radius: 0.5rem;
-            font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
-            cursor: pointer;
-            list-style: none;        /* removes the default triangle (Firefox, modern Chrome) */
-
-            &::-webkit-details-marker {
-                display: none;       /* removes the default triangle (Safari) */
-            }
-
-            /* the arrow at the end */
-            &::after {
-                content: "";
-                inline-size: 0.5rem;
-                block-size: 0.5rem;
-                border-inline-end: 2px solid currentColor;
-                border-block-end: 2px solid currentColor;
-                transform: rotate(45deg);
-                transition: transform 0.2s;
-            }
-
-            &:hover {
-                background-color: var(--color-primary);
-                color: var(--color-hero-overlay-text);
-            }
-
-            &:focus-visible {
-                outline: 5px solid var(--color-text);
-                outline-offset: 3px;
-            }
-        }
-        &[open] summary::after {
-            transform: rotate(-135deg);   /* arrow points up when open */
-        }
-        /* The menu itself: always a column, in both mobile and desktop */
-        nav {
-            display: flex;
-            flex-direction: column;
-            align-items: center;       /* ← horizontal centering */
-            justify-content: flex-start; /* ← vertical positioning */
-            gap: 0.5rem;
-            margin-block-start: 0.5rem;
-            padding: 0.5rem;
-
-            background-color: var(--color-border);
-            border: var(--border-normal);
-            border-radius: 0.5rem;
-
-            .button {
-                inline-size: 10rem;
-            }
-        }
-        .popup {
-            display: block;               /* so each button gets the full width */
-        }
+    nav {
+        margin: auto;
+        display: block;
     }
-    > .popup { align-self: flex-start; }
 }
 
 .logo {
-    display: flex;
-    gap: 0.5rem;
+    margin: auto;
+    span {
+        font-weight: 400;
+    }
+    padding-block-end: 1rem;
     color: var(--color-text);
     font-weight: bold;
     text-decoration: none;
-
-    img {
-        inline-size: 2rem;
-    }
 }
 
-.landing-hero {
-    position: relative;
-    margin-block-start: 1rem;
-    margin-inline: 1rem;
-
-    img {
-        inline-size: 100%;
-        block-size: 18rem;
-    }
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-    background-color: var(--color-hero-overlay-background);
-    color: var(--color-hero-overlay-text);
-    text-align: center;
-
-    h1 {
-        color: var(--color-hero-overlay-text);
-        margin-block-start: 0;
-        margin-block-end: 0.5rem;
-        margin-inline: 0;
-        text-wrap: balance;
-    }
-    p {
-        margin: 0;
-    }
-}
-
-.recipes {
+.projects {
     padding: 1rem;
-}
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-block-end: 1.5rem;
-}
-
-.show-more-wrap {
-    margin-block-start: 1.5rem;
-    text-align: center;
 }
 
 button[aria-pressed="true"] {
@@ -636,20 +231,26 @@ button[aria-pressed="true"] {
     color: var(--color-button-background-pressed);
 }
 
-.recipe-grid {
+.projects-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
+    justify-items: center;
 }
 
 .card {
     border: var(--border-thin);
 
+    max-inline-size: 20rem;
     inline-size: 100%;
-    margin-block: 0;
+    margin-block: 1rem;
+
+    background-color: var(--color-card-background);
     
     a {
-        display: block;
+        display: grid;
+        align-content: center;
+        justify-content: center;
         color: var(--color-text);
         text-decoration: none;
     }
@@ -657,499 +258,64 @@ button[aria-pressed="true"] {
         inline-size: 100%;
         aspect-ratio: 3 / 2;
         object-fit: cover;
+        margin: auto;
     }
     h3 {
-        margin-block-start: 0.5rem;
-        margin-inline-start: 1rem;
-        margin-block-end: 0;
+        margin: 1rem auto;
     }
     p {
         margin-block-start: 0;
         margin-block-end: 1rem;
-        margin-inline-start: 1rem;
+        margin-inline: 0.5rem;
+        text-align: center;
     }
     &:hover,
     &:focus-visible {
         text-decoration: underline;
-        border: var(--border-thick);
+        outline: var(--border-thick);
         p {
             text-decoration: auto;
         }
     }
-
-    /* > button:focus-visible {
-        outline: var(--border-normal);
-        outline-offset:  3px;
-    } */
-}
-
-.footer-header {
-    display: flex;
-    justify-content: center;
-}
-
-/* ---------- Form ---------- */
-.form-intro,
-.recipe-form {
-    max-inline-size: 42rem;
-    margin: 1rem;
-}
-.form-intro { margin-inline: 1rem; }
-
-fieldset {
-    padding: 1rem;
-    border: var(--border-thin);
-    border-radius: 0.5rem;
-}
-
-legend {
-    padding-block: 0;
-    padding-inline: 0.5rem;
-    font-weight: bold;
-    color: var(--color-primary);
-}
-
-.field {
-    margin-block-end: 1rem;
-}
-
-.recipe-form {
-    margin-inline: auto; 
-    display: grid;
-    gap: 1.5rem;
-    padding-block-end: 1rem;
-
-    .field label {
-        display: block;
-        margin-block-end: 0.25rem;
-        font-weight: bold;
-    }
-
-    small {
-        display: block;
-        margin-block-start: 0.25rem;
-    }
-
-    button[type="submit"] {
-        justify-self: start;
-        margin-inline-start: 1rem;
-        font-size: 1rem;
-    }
-}
-
-textarea {
-    resize: vertical;
-
-    /*This does nothing...*/
-    #notes {
-        min-block-size: 2rem;
-    }
-}
-
-:where(.recipe-form, .edit-details, .ingredient-row, .step-row)
-:is(input:not([type="checkbox"], [type="radio"], [type="color"], [type="file"]), select, textarea) {
-    inline-size: 100%;
-    padding-block:0.4rem;
-    padding-inline:0.6rem;
-    border: var(--border-normal);
-    border-radius: 0.5rem;
-    background-color: var(--color-editing--button-background);
-    color: var(--color-text);
-    block-size: var(--control-height);
-}
-
-:where(.recipe-form, .edit-details)
-:is(input, select, textarea):focus-visible {
-    outline: 3px solid var(--color-border);
-    outline-offset: 3px;
-}
-
-.standard-colors {
-    padding-block-end: 1rem;
-
-    input[type="checkbox"]:checked + span {
-        text-decoration: none;
-        opacity: 1;
-    }
-    span {
-        box-sizing: border-box;
-        color: var(--color-text);
-    }
-}
-
-input[type="color"]:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-
-    .field {
-        margin-block-end: 0rem;
-    }
-}
-
-.category {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-block-end: 1rem;
-
-    select {
-        margin-inline-start: 1rem;
-        inline-size: 10rem;
-    }
-}
-
-.radio-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-
-    input[type="radio"] {
-        inline-size: 1rem;
-        block-size: 1rem;
-        cursor: pointer;
-    }
-}
-
-.error {
-    display: none;
-    color: var(--color-error);
-    font-weight: bold;
-}
-
-input:user-invalid {
-    border-color: var(--color-error);
-}
-
-input:user-invalid + .error {
-    display: block;
-}
-
-input:user-valid {
-    border-color: var(--color-valid);
-}
-
-/* ---------- Ingredient and step rows ---------- */
-.row-list {
-    padding: 0;
-}
-
-.field-title {
-    display: block;
-    margin-block-end: 0.5rem;
-    font-weight: 700;
-}
-
-.ingredient-row {
-    display: grid;
-    grid-template-columns: 5.5rem 6rem 1fr auto;
-    gap: 0.5rem;
-    align-items: center;
-    margin-block-end: 0.75rem;
-}
-
-.ingredient-row .ing-substitute {
-    grid-column: 1 / 4;
-}
-
-.step-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem;
-    align-items: center;
-    margin-bottom: 0.5rem;
-}
-
-ol > li.step-row > .step-time {
-    grid-column: 2 / -1;
-}
-
-ol > li.step-row {
-    grid-template-columns: 2rem 1fr auto;
-}
-
-.remove-row {
-    inline-size: 2.5rem;
-    padding: 0.2rem;
-    font-weight: 700;
-}
-
-.ingredient-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.info-button {
-    inline-size: 1.6rem;
-    block-size: 1.6rem;
-    padding: 0;
-    border-radius: 50%;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.notes {
-    inline-size: fit-content;
-    max-inline-size: calc(100% - 2rem);
-
-    padding-block: 0.5rem;
-    padding-inline: 1rem;
-    margin: 1rem;
-    margin-inline: auto;
-
-    border: var(--border-normal);
-    border-radius: 0.5rem;
-
-    background-color: var(--color-notes-background);
-    text-align: center;
-
-    h2 {
-        margin-block-start: 0.5rem;
-    }
-    p {
-        margin: 0;
-        white-space: pre-line;
-    }
-}
-
-#notes-text {
-    padding: 0.5rem;
-
-    &:empty::before {
-        content: attr(data-placeholder);
-        opacity: 0.6;
-    }
-}
-
-/* ----------- About us sections -------------*/
-.goal, 
-.history {
-    display:grid;
-    grid-template-columns: 1fr; /* Mobile first!*/
-    margin-block: 2rem;
-    border-block-start: var(--border-thick);
-    overflow: hidden;
-    
-    h2 {
-        margin: 0;
-        padding: 2rem;
-        min-block-size: 10rem;
-
-        display:flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-
-        background-color: var(--color-border);
-        color: var(--color-body-background);
-    }
-    p {
-        margin: 0;
-        padding: 2rem;
-        align-self: center;
-        background-color: var(--color-body-background);
-    }
-}
-
-.profile-image {
-    margin: auto;
-    padding-block-end: 2rem;
-}
-
-/* ---------- Step timers ---------- */
-.visually-hidden {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
-.step-time .step-hour,
-.step-time .step-min,
-.step-time .step-sec {
-    inline-size: 3rem;
-}
-
-.step-time {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    input {
-        inline-size: 4.5rem;
-    }
-}
-
-.step-item .timer {
-    margin-inline-start: 1.4rem;   /* lines up under the step text */
-    margin-block: 0.25rem 0.75rem;
-    line-height: 1.5;
-}
-
-.timer [hidden] {
-    display: none;
-}
-
-.timer-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.timer-reset {
-    inline-size: 2.5rem;
-    padding: 0.2rem;
-}
-
-.timer-display {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-block-start: 0.4rem;
-}
-
-.timer-time {
-    min-inline-size: 3.5rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-}
-
-.timer-track {
-    flex: 1;
-    block-size: 0.6rem;
-    border: var(--border-thin);
-    border-radius: 999px;
-    background-color: var(--color-body-background);
-    overflow: hidden;
-}
-
-.timer-bar {
-    block-size: 100%;
-    background-color: var(--color-primary);
-    transition: inline-size 0.25s linear;
-}
-
-.timer[data-state="finished"] {
-    padding: 0.4rem;
-    border-radius: 0.5rem;
-    background-color: var(--color-button-background);
-    animation: timer-flash 0.5s ease-in-out 8;
-}
-
-/* animation when timer is finished*/
-@keyframes timer-flash {
-    50% { box-shadow: 0 0 0 0.4rem var(--color-primary); }
-}
-
-/*I sadly see no difference when removing this... might be a setting I have to activate*/
-@media (prefers-reduced-motion: reduce) {
-    .timer[data-state="finished"] { animation: none; }
 }
 
 @media (min-width: 700px) {
     body {
         padding: 1rem;
-        margin-block:1rem;
-        margin-inline:auto;
-    }
-
-    nav {
-        flex-direction: row;
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .hero,
-    .recipe {
-        grid-template-columns: 1fr 1fr;
-    }
-    .recipe-grid {
-        grid-template-columns: repeat(3, 1fr);
+        margin-block: 1rem;
+        margin-inline: auto;
     }
 
     .site-header {
-        display: flex;
-        flex-direction: row;
+        display: grid;
         align-items: center;
     }
-    .site-header details nav {
-        position: absolute;               /* floats over the page, header layout unchanged */
-        inset-inline-end: 0;
-        inset-block-start: 80%;
-        z-index: 20;
-        inline-size: 12rem;
-        background-color: var(--color-border);
-        border: var(--border-normal);
-        border-radius: 0.5rem;
-        justify-content: center;
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    .site-header details {
-        align-self: center;
-        margin-inline-start: auto;
-    }
-    .site-header details .popuptext {
-        inset-inline-start: auto;
-        inset-inline-end: 100%;
-        margin-inline: 0 0.5rem;
+    .projects-grid {
+        max-inline-size: 60rem;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        justify-items: center;
     }
 
     .site-footer {
-        grid-template-columns: 1fr 1fr;
+        display: flex;
+        flex-direction: column;
+        div {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: 1rem;
+        }
+        p {
+            margin-block-end: 1rem;
+        }
     }
 
     .credits {
         grid-column: 1 / -1;
-    }
-
-    .form-intro { 
-        margin-inline: auto;
-    }
-    .recipe-form button[type="submit"] {
-        margin-inline-start: 0;
-    }
-
-    .step-time .step-hour,
-    .step-time .step-min,
-    .step-time .step-sec {
-        inline-size: 3.5rem;
-    }
-
-    .history,
-    .goal {
-        grid-template-columns: 1fr 1fr;
-        min-block-size: 18rem;
-        border: var(--border-thick);
-    }
-
-    .goal h2 {  grid-column: 1; }
-    .goal p  {  grid-column: 2; }
-
-    .history {
-        p:nth-of-type(1) {
-            grid-column: 1;
-            grid-row: 1;
-        }
-        p:nth-of-type(2) {
-            grid-column: 1;
-            grid-row: 2;
-        }
-        h2 {
-            grid-column:2;
-            grid-row: 1 / span 2;
-        }
+        margin: auto;
     }
 }
