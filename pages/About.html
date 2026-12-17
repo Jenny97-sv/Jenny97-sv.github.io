@@ -14,7 +14,7 @@
             
         <header class="site-header">
             <a class="logo" href="../index.html">
-                <span>Jennys Eriksson</span>
+                <span>Jenny Eriksson</span>
             </a>
             <nav>
                 <ul>
@@ -30,19 +30,134 @@
 
         <main id="main-content" tabindex="-1">
             <h1>About me</h1>
-            <img src="#" alt="Jenny Eriksson">
-            <p>A creative girl with some technical skills</p>
+            <img class="profile-photo" src="../Assets/Jenny.jpg" alt="Jenny Eriksson">
+            <p class="profile-text">A creative girl with some technical skills</p>
 
             <section class="about-grid">
+                <!-- Personal: compass for exploring -->
+                <article class="about-card personal">
+                    <svg class="about-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <circle cx="100" cy="100" r="92" fill="#4a0070" stroke="#c086da" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="60" fill="#2a0440" stroke="#f5d4ff" stroke-width="6"/>
+                        <!-- ticks -->
+                        <g stroke="#c086da" stroke-width="5" stroke-linecap="round">
+                            <line x1="100" y1="50" x2="100" y2="62"/>
+                            <line x1="100" y1="138" x2="100" y2="150"/>
+                            <line x1="50" y1="100" x2="62" y2="100"/>
+                            <line x1="138" y1="100" x2="150" y2="100"/>
+                        </g>
+                        <!-- needle -->
+                        <g transform="rotate(40 100 100)">
+                            <polygon points="100,66 113,100 87,100" fill="#f08bd9"/>
+                            <polygon points="100,134 113,100 87,100" fill="#f5d4ff"/>
+                        </g>
+                        <circle cx="100" cy="100" r="6" fill="#ffd27a"/>
+                        <!-- sparkle -->
+                        <path d="M156 32 L160 42 L170 46 L160 50 L156 60 L152 50 L142 46 L152 42 Z" fill="#ffd27a"/>
+                    </svg>
+                    <div class="about-text">
+                        <h2>Me as a person</h2>
+                        <p>I love many things, such as <strong>playing games</strong>, <strong>composing music</strong>, <strong>working out</strong>, and exploring new territories!</p>
+                    </div>
+                </article>
 
+                <!-- Frontend background: browser window -->
+                <article class="about-card front-end">
+                    <svg class="about-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <circle cx="100" cy="100" r="92" fill="#4a0070" stroke="#c086da" stroke-width="2"/>
+                        <!-- window -->
+                        <rect x="34" y="46" width="132" height="108" rx="10" fill="#2a0440" stroke="#c086da" stroke-width="3"/>
+                        <rect x="34" y="46" width="132" height="24" rx="10" fill="#c086da"/>
+                        <rect x="34" y="58" width="132" height="12" fill="#c086da"/>
+                        <circle cx="49" cy="58" r="4.5" fill="#f08bd9"/>
+                        <circle cx="63" cy="58" r="4.5" fill="#ffd27a"/>
+                        <circle cx="77" cy="58" r="4.5" fill="#44016a"/>
+                        <!-- page content -->
+                        <rect x="46" y="80" width="62" height="10" rx="3" fill="#f5d4ff"/>
+                        <rect x="116" y="80" width="38" height="10" rx="3" fill="#ffd27a"/>
+                        <rect x="46" y="97" width="44" height="6" rx="3" fill="#c086da"/>
+                        <rect x="46" y="112" width="34" height="32" rx="4" fill="#f08bd9"/>
+                        <rect x="86" y="112" width="34" height="32" rx="4" fill="#8a2fc0"/>
+                        <!-- cursor -->
+                        <path d="M130 104 L130 142 L139 134 L145 147 L152 144 L146 131 L158 130 Z" fill="#ffd27a" stroke="#1d032c" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="about-text">
+                        <h2>Frontend background</h2>
+                        <p>Frontend development today! Getting to explore <strong>web design</strong> and structuring from behind!</p>
+                    </div>
+                </article>
+
+                <!-- Programming background: keyboard with code brackets -->
+                <article class="about-card programming">
+                    <svg class="about-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <circle cx="100" cy="100" r="92" fill="#4a0070" stroke="#c086da" stroke-width="2"/>
+                        <!-- </> -->
+                        <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M78 46 L54 68 L78 90" stroke="#f08bd9"/>
+                            <path d="M122 46 L146 68 L122 90" stroke="#f08bd9"/>
+                            <path d="M108 42 L92 94" stroke="#f5d4ff"/>
+                        </g>
+                        <!-- keyboard -->
+                        <rect x="34" y="104" width="132" height="64" rx="10" fill="#2a0440" stroke="#c086da" stroke-width="3"/>
+                        <g>
+                            <rect x="44" y="112" width="20" height="12" rx="3" fill="#f5d4ff"/>
+                            <rect x="70" y="112" width="20" height="12" rx="3" fill="#c086da"/>
+                            <rect x="96" y="112" width="20" height="12" rx="3" fill="#f08bd9"/>
+                            <rect x="122" y="112" width="20" height="12" rx="3" fill="#c086da"/>
+                            <rect x="148" y="112" width="12" height="12" rx="3" fill="#f5d4ff"/>
+
+                            <rect x="44" y="130" width="12" height="12" rx="3" fill="#c086da"/>
+                            <rect x="62" y="130" width="20" height="12" rx="3" fill="#ffd27a"/>
+                            <rect x="88" y="130" width="20" height="12" rx="3" fill="#f5d4ff"/>
+                            <rect x="114" y="130" width="20" height="12" rx="3" fill="#c086da"/>
+                            <rect x="140" y="130" width="20" height="12" rx="3" fill="#f08bd9"/>
+
+                            <rect x="62" y="148" width="76" height="12" rx="3" fill="#f5d4ff"/>
+                            <rect x="44" y="148" width="12" height="12" rx="3" fill="#c086da"/>
+                            <rect x="144" y="148" width="16" height="12" rx="3" fill="#c086da"/>
+                        </g>
+                    </svg>
+                    <div class="about-text">
+                        <h2>Programming background</h2>
+                        <p>Game programming knowledge from <strong>The Game Assembly</strong>, and I still love <strong>creating small games</strong> in my free time!</p>
+                    </div>
+                </article>
+
+                 <!-- Audio background: music notes with sound waves -->
+                <article class="about-card audio">
+                    <svg class="about-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <circle cx="100" cy="100" r="92" fill="#4a0070" stroke="#c086da" stroke-width="2"/>
+                        <!-- sound waves -->
+                        <g fill="none" stroke="#c086da" stroke-width="5" stroke-linecap="round">
+                            <path d="M44 96 Q34 118 44 140"/>
+                            <path d="M30 88 Q16 118 30 148"/>
+                            <path d="M156 96 Q166 118 156 140"/>
+                            <path d="M170 88 Q184 118 170 148"/>
+                        </g>
+                        <!-- beamed notes -->
+                        <g stroke="#f5d4ff" stroke-width="6" stroke-linecap="round">
+                            <line x1="85" y1="136" x2="85" y2="64"/>
+                            <line x1="135" y1="124" x2="135" y2="52"/>
+                        </g>
+                        <polygon points="82,60 138,46 138,68 82,82" fill="#f5d4ff"/>
+                        <ellipse cx="72" cy="138" rx="15" ry="11" transform="rotate(-20 72 138)" fill="#f08bd9"/>
+                        <ellipse cx="122" cy="126" rx="15" ry="11" transform="rotate(-20 122 126)" fill="#f08bd9"/>
+                        <!-- sparkle -->
+                        <path d="M150 28 L154 38 L164 42 L154 46 L150 56 L146 46 L136 42 L146 38 Z" fill="#ffd27a"/>
+                    </svg>
+                    <div class="about-text">
+                        <h2>Audio background</h2>
+                        <p>I've previously studied game development – music at <strong>The University of Skövde</strong>, something I still like to do today!</p>
+                    </div>
+                </article>
             </section>
         </main>
 
         <footer class="site-footer">
             <div>
-                <a href="eriksson.jenny97@gmail.com">Email</a>
-                <a href="https://www.linkedin.com/in/jenny-eriksson-0ab452223/">LinkedIn</a>
-                <a href="https://docs.google.com/document/d/1XBZdWdIhFIk1n_HYtVHaBCnojj2C7pfeWivYAUlppn0/edit?usp=sharing">CV/Resumé</a>
+                <a href="mailto:eriksson.jenny97@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jenny-eriksson-0ab452223/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+                <a href="https://docs.google.com/document/d/1XBZdWdIhFIk1n_HYtVHaBCnojj2C7pfeWivYAUlppn0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Resumé<span class="visually-hidden"> (opens in new tab)</span></a>
             </div>
             <p class="credits">© 2026 Jennys site</p>
         </footer>
