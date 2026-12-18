@@ -72,6 +72,7 @@ body {
 main {
     min-block-size: 0;
     overflow-y: auto;
+    position: relative;
 }
 
 header {
