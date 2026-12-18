@@ -12,7 +12,6 @@ h1, h2, h3, p, ul, ol, figure {
 
 img {
     display: block;
-    max-inline-size: 20rem;
 }
 
 button,
@@ -34,7 +33,7 @@ textarea {
     --color-text: rgb(245, 212, 255);
     --color-li-done: black;
 
-    --font-family: "Roboto", sans-serif;
+    --font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     --font-size: 1rem;
 
     --border-thin: 1px solid var(--color-border);
@@ -118,6 +117,10 @@ a {
     color: var(--color-text);
 }
 
+img {
+    max-inline-size: 20rem;
+}
+
 /* ---------- Lists and checkboxes ---------- */
 ul {
     padding-inline-start: 1.5rem;
@@ -143,7 +146,6 @@ button,
     display: inline-block;
     color: var(--color-text);
     background-color: var(--color-button-background);
-    /* background-color: #66069d; */
     
     border: var(--border-normal);
     border-radius: 0.5rem;
@@ -151,7 +153,6 @@ button,
     padding-block: 0.2rem;
     padding-inline: 1rem;
     margin-inline: 0.5rem;
-    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
 
     text-decoration: none;
     text-align: center;
@@ -310,6 +311,10 @@ a.button[aria-current="page"] {
 .profile-photo {
     margin-inline: auto;
     margin-block: 1rem;
+
+    outline: var(--border-thick);
+    max-width: 40rem;
+    max-height: 40rem;
 }
 
 .profile-text {
@@ -347,7 +352,7 @@ a.button[aria-current="page"] {
 .about-icon {
     grid-area: icon;
     inline-size: 100%;
-    max-inline-size: 12rem;
+    max-inline-size: 8rem;
     block-size: auto;
 }
 
