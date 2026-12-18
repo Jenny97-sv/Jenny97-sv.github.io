@@ -112,6 +112,7 @@ p {
     margin-block-end: 1rem;
     margin-inline-start: 0;
     text-wrap: pretty;
+    text-align: center;
 }
 
 a {
@@ -359,8 +360,7 @@ a.button[aria-current="page"] {
 
 .about-text {
     grid-area: text;
-    justify-self: start;
-    max-inline-size: 36rem;
+    max-inline-size: 20rem;
 
     h2 {
         margin-block: 0 0.75rem;
@@ -368,6 +368,10 @@ a.button[aria-current="page"] {
 
     p {
         margin-block-end: 0;
+    }
+
+    a {
+        margin: auto;
     }
 }
 
@@ -387,7 +391,7 @@ a.button[aria-current="page"] {
         max-inline-size: 60rem;
         margin-inline: auto;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
         justify-items: center;
     }
